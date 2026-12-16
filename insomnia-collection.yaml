@@ -1,0 +1,240 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Internships
+meta:
+  id: wrk_f7dc755eebd04ed0984cd0f013cca31f
+  created: 1797439905721
+  modified: 1797441345116
+  description: ""
+collection:
+  - name: Internships
+    meta:
+      id: fld_d8657fa2b34849afa0ae7512af8ef3b8
+      created: 1797441356623
+      modified: 1797441356623
+      sortKey: -1797441356623
+      description: ""
+    children:
+      - url: http://localhost:8080/api/internships
+        name: GET all internships
+        meta:
+          id: req_22067514d5fc4b97868b0e62955e4ae3
+          created: 1797441374588
+          modified: 1797441552360
+          isPrivate: false
+          description: ""
+          sortKey: -1797441377311
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/internships/1
+        name: GET one internships
+        meta:
+          id: req_d51189ea85c44a759394391f0a039233
+          created: 1797441515349
+          modified: 1797441591202
+          isPrivate: false
+          description: ""
+          sortKey: -1797402418129.5
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/internships/999
+        name: GET one internships (404)
+        meta:
+          id: req_dc1a43f923e84f4aa41027e7eda416e6
+          created: 1797441573727
+          modified: 1797441577711
+          isPrivate: false
+          description: ""
+          sortKey: -1797382938538.75
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Candidates
+    meta:
+      id: fld_5ac0c69992514890a7c1acbf7d7f5488
+      created: 1797452793465
+      modified: 1797452793465
+      sortKey: -1797452793465
+      description: ""
+    children:
+      - url: http://localhost:8080/api/candidates
+        name: New Request
+        meta:
+          id: req_54391ded0a924041af3c280222b3b8ea
+          created: 1797452797956
+          modified: 1797452805532
+          isPrivate: false
+          description: ""
+          sortKey: -1797452797956
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates
+        name: POST with test candidate
+        meta:
+          id: req_efb929b071094b65939f669fa163074e
+          created: 1797452863871
+          modified: 1797452990809
+          isPrivate: false
+          description: ""
+          sortKey: -1797447087633.5
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            	{
+            		
+            		"name": "Nas",
+            		"email": "Illmatic@gmail.com",
+            		"fieldOfStudy": "Software Engineering"
+            	}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates
+        name: POST with test candidate (409)
+        meta:
+          id: req_6cd45f80d36c4ff9b80ba12a5299380e
+          created: 1797453044037
+          modified: 1797453124626
+          isPrivate: false
+          description: ""
+          sortKey: -1797444232472.25
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            	{
+            		
+            		"name": "Nas",
+            		"email": "Illmatic@gmail.com",
+            		"fieldOfStudy": "Software Engineering"
+            	}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates
+        name: POST with test candidate caps email (409)
+        meta:
+          id: req_0d90e5d89c7040329949e34d27562af2
+          created: 1797453176820
+          modified: 1797453204875
+          isPrivate: false
+          description: ""
+          sortKey: -1797442804891.625
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            	{
+            		
+            		"name": "Nas",
+            		"email": "ILLMATIC@GMAIL.COM",
+            		"fieldOfStudy": "Software Engineering"
+            	}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates
+        name: POST with same email (409)
+        meta:
+          id: req_5d61f56941e849bab571f7e7ca88a088
+          created: 1797453249738
+          modified: 1797453296365
+          isPrivate: false
+          description: ""
+          sortKey: -1797442091101.3125
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            	{
+            		"name": "Nas",
+            		"email": "jan@example.com",
+            		"fieldOfStudy": "Software Engineering"
+            	}
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/api/candidates
+        name: GET new test candidate
+        meta:
+          id: req_31c81859c91c4a08ad146974f42a6ea5
+          created: 1797453327829
+          modified: 1797453337914
+          isPrivate: false
+          description: ""
+          sortKey: -1797441734206.1562
+        method: GET
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
