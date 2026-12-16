@@ -1,10 +1,11 @@
 package com.pluralsight.demo.internship.controller;
 
+import com.pluralsight.demo.internship.exception.DuplicateInternshipException;
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.service.InternshipService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
@@ -33,9 +34,13 @@ public class InternshipController {
 
     @PostMapping
     public ResponseEntity<Internship> createInternship(@RequestBody Internship internship) {
-        // Intentional flaw: returns 200 OK instead of 201 CREATED
-        Internship created = internshipService.createInternship(internship);
-        return ResponseEntity.ok(created);
+
+        try {
+            Internship created = internshipService.createInternship(internship);
+            return ResponseEntity.ok(created);
+        } catch (DuplicateInternshipException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
     }
 
     @PutMapping("/{id}")
