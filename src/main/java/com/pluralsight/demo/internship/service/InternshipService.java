@@ -1,10 +1,10 @@
 package com.pluralsight.demo.internship.service;
 
+import com.pluralsight.demo.internship.exception.DuplicateInternshipException;
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.repository.InternshipRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 public class InternshipService {
 
     private final InternshipRepository internshipRepository;
-    
+
     @Value("${internships.auto-publish}")
     private boolean autoPublish;
 
@@ -34,7 +34,10 @@ public class InternshipService {
     }
 
     public Internship createInternship(Internship internship) {
-        // Apply auto-publish config
+        if (internshipRepository.existsByTitleAndCompany(internship.getTitle(), internship.getCompany())) {
+            throw new DuplicateInternshipException(internship.getTitle(), internship.getCompany());
+        }
+
         if (autoPublish) {
             internship.setPublished(true);
         }
